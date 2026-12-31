@@ -16,3 +16,15 @@
 html[data-theme] body :is(.wf-dialog,.wf-launch,.wf-mount){--wf-bg:var(--bg);--wf-surface:var(--panel);--wf-text:var(--text);--wf-muted:var(--muted);--wf-line:var(--border);--wf-accent:var(--accent);--wf-on-accent:var(--accentText);--wf-focus:var(--accent)}
 html[data-theme] body .wa-drafts-icon{color:var(--accentText)}
 @media(min-width:768px){td[data-label="Date"],td[data-label="Start"],td[data-label="End"]{white-space:nowrap}}
+
+/* Text plus semantic color; status chips are not progress bars. */
+:root{--status-good-bg:#e2f3e9;--status-good-fg:#165135;--status-info-bg:#e7eefb;--status-info-fg:#24477a;--status-warn-bg:#fff3d4;--status-warn-fg:#6c4900;--status-bad-bg:#fce8e5;--status-bad-fg:#872d23}
+:root[data-theme=dark]{--status-good-bg:#193e31;--status-good-fg:#b4efcc;--status-info-bg:#203858;--status-info-fg:#bfdcff;--status-warn-bg:#433517;--status-warn-fg:#ffe092;--status-bad-bg:#492927;--status-bad-fg:#ffc2bb}
+
+.badge{font-size:.8rem;line-height:1.35;font-weight:650;max-width:100%;white-space:normal;overflow-wrap:anywhere;padding:5px 9px;text-align:center}
+td[data-label="Actions"] button{max-width:100%;line-height:1.35;overflow-wrap:break-word;margin:2px 0}
+.wf-dialog .wf-tabs button{min-width:0;white-space:normal;line-height:1.35;overflow-wrap:anywhere;padding:9px 7px}
+.badge[data-status="Completed"],.badge[data-status="Available"],.badge[data-status="Review recorded"]{background:var(--status-good-bg);color:var(--status-good-fg)}
+.badge[data-status="Scheduled"],.badge[data-status="In chair"],.badge[data-status="In progress"]{background:var(--status-info-bg);color:var(--status-info-fg)}
+.badge[data-status="Checked in"],.badge[data-status="Due"],.badge[data-status="Awaiting review"],.badge[data-status="Planned"]{background:var(--status-warn-bg);color:var(--status-warn-fg)}
+.badge[data-status="Cancelled"],.badge[data-status="No show"],.badge[data-status="Maintenance"]{background:var(--status-bad-bg);color:var(--status-bad-fg)}
