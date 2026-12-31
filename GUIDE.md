@@ -17,3 +17,8 @@ All records are sample-only and local. No real patient information, diagnosis, b
 All monetary values are INR (₹). Rate and amount inputs use integer paise (100 paise = ₹1); displayed totals use Indian rupee formatting.
 
 Downloaded billing and treatment-plan CSV files label money columns with `_inr_paise`; numeric values remain exact integer paise. The model’s default export schema remains unchanged.
+
+### Reports & exports
+Open the Reports navigation item, use the date inputs to narrow dated records, and clear/reset the range to return to the default. Download the report CSV or choose **Print / Save as PDF** to use your browser’s native print dialog. Select Save as PDF if available. Reports use browser-local sample records only; no data is uploaded.
+
+Appointment reports filter appointment dates only; billing is an independent all-record snapshot because invoices lack a date field. The report CSV contains dated appointment status counts; full financial record exports retain INR paise columns.

@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {validRange,periodLabel,reportRows,reportCsv} from './report-tools.mjs';
+test('range inclusive, open-ended, leap date and invalid date',()=>{const rows=[{date:'2027-01-01'},{date:'2027-01-02'},{date:'2027-01-03'},{label:'undated'}];assert.deepEqual(reportRows(rows,'2027-01-01','2027-01-02'),rows.slice(0,2));assert.deepEqual(reportRows(rows,'2027-01-03',''),[rows[2]]);assert.equal(reportRows(rows,'2027-02-01','2027-02-03').length,0);assert.throws(()=>validRange('2027-01-04','2027-01-01'));assert.throws(()=>validRange('2027-02-30',''));assert.ok(validRange('2028-02-29',''));assert.equal(periodLabel('',''),'All dates')});
+test('report CSV prevents formula injection and escapes quotes',()=>{assert.equal(reportCsv(['Value'],[['  =A1'],['a"b'],['@x']]),`"Value"\r\n"'  =A1"\r\n"a""b"\r\n"'@x"\r\n`)});
+
+import {seed,dashboard} from './model.mjs';
+test('appointment range uses dates; undated billing totals stay intact',()=>{const s=seed(),d=s.appointments[0].date;assert.equal(reportRows(s.appointments,d,d).length,s.appointments.filter(x=>x.date===d).length);assert.equal(reportRows(s.appointments,'1900-01-01','1900-01-02').length,0);assert.equal(reportRows(s.invoices).length,0);assert.equal(dashboard(s,d).outstanding,70000)});
