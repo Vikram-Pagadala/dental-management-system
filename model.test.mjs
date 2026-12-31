@@ -17,3 +17,5 @@ test('invoice paid cannot exceed total',()=>assert.throws(()=>upsert(seed(),'inv
 test('inventory stock rejects negative counts',()=>assert.throws(()=>upsert(seed(),'inventory',{id:'S-99',label:'Sample supply',stock:-1,reorder:1})));
 test('dashboard reflects actual local records',()=>{const d=dashboard(seed());assert.deepEqual(d,{appointments:4,completed:1,chairCount:2,inChair:1,outstanding:70000,paid:130000,low:1,followups:2})});
 test('csv excludes formula interpretation and quotes content',()=>{const s=upsert(seed(),'inventory',{id:'S-99',label:'=1+1',stock:1,reorder:1});assert.match(csv(s,'inventory'),/"'=1\+1"/)});
+
+test('downloaded monetary CSV labels INR paise without changing exact values or default export compatibility',()=>{const s=seed();for(const k of ['invoices','plans']){const original=csv(s,k).split('\r\n'),labelled=csv(s,k,{labelCurrency:true}).split('\r\n');assert.deepEqual(labelled.slice(1),original.slice(1));assert.match(labelled[0],/_inr_paise/);assert.doesNotMatch(original[0],/_inr_paise/);}assert.equal(csv(s,'inventory',{labelCurrency:true}),csv(s,'inventory'));});

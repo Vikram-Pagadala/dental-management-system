@@ -13,3 +13,7 @@
 11. Use **Search** or Ctrl/Cmd + K for feature search. Select **Settings** to find contributor links and reset practice data. Reset does not change workforce records.
 
 All records are sample-only and local. No real patient information, diagnosis, booking, payment or clinical assurance.
+
+All monetary values are INR (₹). Rate and amount inputs use integer paise (100 paise = ₹1); displayed totals use Indian rupee formatting.
+
+Downloaded billing and treatment-plan CSV files label money columns with `_inr_paise`; numeric values remain exact integer paise. The model’s default export schema remains unchanged.

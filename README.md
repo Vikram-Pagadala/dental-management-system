@@ -39,3 +39,7 @@ All records are synthetic and local to the browser. Sign-in is only a sample wor
 
 ## Contribute
 Open an issue with a reproducible sample-only scenario, expected behavior and test. See [CONTRIBUTING](CONTRIBUTING.md), [Security](SECURITY.md) and [Guide](GUIDE.md). MIT licensed.
+
+All monetary values are INR (₹). Rate and amount inputs use integer paise (100 paise = ₹1); displayed totals use Indian rupee formatting.
+
+Downloaded billing and treatment-plan CSV files label money columns with `_inr_paise`; numeric values remain exact integer paise. The model’s default export schema remains unchanged.
