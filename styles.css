@@ -10,3 +10,9 @@
 #login-form{gap:8px}#login-form label{margin:0}#login-form button.primary{width:100%;min-height:48px}#access-message:empty{display:none}.shared-account{display:grid;gap:6px;border:1px solid var(--border);border-radius:14px;background:var(--panel);padding:14px;min-width:0;margin-top:6px}.shared-account strong{font-weight:750;font-size:.88rem}.shared-account code{display:block;color:var(--muted);font-size:.85rem;overflow-wrap:anywhere}.shared-account button{width:100%;min-height:44px;border:1px solid var(--border);background:transparent;color:var(--accent);margin-top:6px;font-size:.88rem}.access-form>p.muted{margin:14px 0;font-size:.8rem}
 
 .password-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch}.password-row input{width:100%;min-width:0}.password-row button{min-height:44px;min-width:44px;color:var(--muted);font-size:.8rem;white-space:nowrap;padding:8px 10px}.password-row button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Keep the independently scoped utility modules in Dentora's two themes. */
+:root{--apple-surface:var(--panel);--apple-ink:var(--text);--apple-muted:var(--muted);--apple-border:var(--border);--apple-accent:var(--accent)}
+html[data-theme] body :is(.wf-dialog,.wf-launch,.wf-mount){--wf-bg:var(--bg);--wf-surface:var(--panel);--wf-text:var(--text);--wf-muted:var(--muted);--wf-line:var(--border);--wf-accent:var(--accent);--wf-on-accent:var(--accentText);--wf-focus:var(--accent)}
+html[data-theme] body .wa-drafts-icon{color:var(--accentText)}
+@media(min-width:768px){td[data-label="Date"],td[data-label="Start"],td[data-label="End"]{white-space:nowrap}}
