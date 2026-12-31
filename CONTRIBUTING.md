@@ -1,0 +1,2 @@
+# Contributing
+Thanks for helping improve Dentora. Open issues with precise reproduction steps and synthetic records only. Keep the local/no-dependency architecture, preserve existing operation constraints and add regression tests for changes. Run `npm test` before submitting; verify desktop, phone and tablet layouts, both themes and keyboard controls. Do not include actual patient identities or screenshots containing sensitive data. Disclose AI assistance where relevant. Keep pull requests narrow and focused.
