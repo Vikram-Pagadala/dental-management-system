@@ -24,7 +24,7 @@ Additional tools: interactive dashboard, records search and sort, CSV reports, l
 ## Start
 - Account: `admin@dentora.com`
 - Access code: `Admin#9999`
-- Choose **Use sample account**, then **Open workspace**.
+- Choose **Fill account details**, then **Open sample workspace**.
 - Open **Explore guide** to locate the controls.
 
 ## Run locally

@@ -1,6 +1,6 @@
 # Dentora walkthrough
 
-1. On the welcome page choose **Use sample account**, then **Open workspace**.
+1. On the welcome page choose **Fill account details**, then **Open sample workspace**.
 2. In the sticky top bar click **Explore guide**. Use **Show control** to switch to the relevant page and highlight the exact button. Use **Next** to advance, or reopen the guide at any time.
 3. On **Overview**, change **Practice date** to see recorded visits for that date. Select the metric to jump to its detail screen.
 4. Choose **Appointments** in the left sidebar (bottom scrolling nav on phones). Click **+ Add record**, select a sample patient, dentist and chair, choose a date/time and select **Save record**. Conflicts for any of those resources are rejected. For a scheduled appointment click **Checked in**, then **In chair**, then **Completed**. Cancellation releases its appointment window.
